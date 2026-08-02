@@ -187,22 +187,14 @@ export default function Home() {
           <span className="brand-dot" />
           СВЕТЛЯЧОК
         </a>
-        <p className="top-note">математика света</p>
         <div className="status"><span /> 8 PX · В ДВИЖЕНИИ</div>
       </header>
 
       <section className="hero" id="top">
-        <div className="hero-copy">
-          <p className="eyebrow">ЖИВАЯ ТРАЕКТОРИЯ · 01</p>
-          <h1>Свет следует<br /><em>форме.</em></h1>
-          <p className="intro">Один светлячок. Восемь пикселей.<br />Бесконечно разные пути.</p>
-        </div>
-
         <div className="stage" ref={stageRef} onClick={() => setPlaying((value) => !value)}>
           <canvas ref={canvasRef} aria-label={`Анимация: ${paths[pathIndex].name}`} />
           <div className="axis axis-x" />
           <div className="axis axis-y" />
-          <div className="coordinates">x 0.618<br />y 1.000</div>
           <button className="stage-toggle" onClick={(event) => { event.stopPropagation(); setPlaying((value) => !value); }} aria-label={playing ? "Поставить на паузу" : "Продолжить"}>
             {playing ? "Ⅱ" : "▶"}
           </button>
@@ -236,12 +228,6 @@ export default function Home() {
           <input aria-label="Длина следа" type="range" min="0.12" max="1" step="0.01" value={trail} onChange={(event) => setTrail(Number(event.target.value))} />
         </label>
       </section>
-
-      <footer>
-        <span>SPACE — ПАУЗА</span>
-        <p>Наблюдай за тем, как<br />математика становится движением.</p>
-        <span>← → — ФОРМА</span>
-      </footer>
     </main>
   );
 }
